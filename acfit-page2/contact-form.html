@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お問い合わせ・お申し込みフォーム | ACFIT JAPAN</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .form-page-wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 100px 16px 80px;
+      box-sizing: border-box;
+    }
+
+    .form-iframe-container {
+      width: 100%;
+      background: #ffffff;
+    }
+
+    .form-iframe-container iframe {
+      display: block;
+      width: 100%;
+      min-height: 1400px;
+      border: 0;
+    }
+
+    @media (max-width: 767px) {
+      .form-page-wrapper {
+        padding: 84px 8px 60px;
+      }
+
+      .form-iframe-container iframe {
+        min-height: 1650px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="form-page-wrapper">
+    <div class="form-iframe-container">
+      <iframe
+        id="acfit-sgfm-iframe"
+        src="https://sgfm.jp/f/acfitbeanswer2"
+        width="100%"
+        height="1400"
+        frameborder="0"
+        style="border:0"
+        title="ACFIT お問い合わせ・お申し込みフォーム">
+      </iframe>
+    </div>
+  </main>
+
+  <script src="js/products.js"></script>
+  <script>
+    // フォーム側から高さ変更通知が送られる場合の自動リサイズ対応
+    window.addEventListener("message", (event) => {
+      if (!event.origin.includes("sgfm.jp")) return;
+      const iframe = document.getElementById("acfit-sgfm-iframe");
+      if (!iframe || !event.data) return;
+
+      const height = typeof event.data === "object" ? event.data.height : Number(event.data);
+      if (height && height > 300) {
+        iframe.style.height = height + "px";
+        iframe.style.minHeight = height + "px";
+      }
+    });
+  </script>
+</body>
+</html>
