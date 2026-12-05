@@ -581,6 +581,7 @@ img {
   text-align: center;
   padding-top: 24px;
   border-top: 1px solid rgba(128, 128, 128, 0.2);
+  gap:10px;
 }
 
 .footer-sns-list {
@@ -1746,11 +1747,21 @@ img {
 .pickup-slider-arrow {
   display: none;
 }
+
+.sb {
+  display: none;
+}
+
 @media screen and (max-width: 767px) {
   .brand-logo {
     font-size: 16px; /* お好みのサイズに調整してください */
   }
+  .sb {
+    display: inline;
+  }
 }
+
+
 
 /* レスポンシブ（SP版：768px以下） */
 @media (max-width: 768px) {
@@ -1784,7 +1795,7 @@ img {
   }
 
   .hero-content h1.fs50 {
-    font-size: 2.4rem;
+    font-size: 2rem;
   }
 
   .hero-content p {
@@ -3260,4 +3271,313 @@ img {
       border-radius: 4px;
     }
 
+/* ===== FV直下：スライドバナー ＆ 最新お知らせ5件 ===== */
+.top-campaign-news-section {
+  background: #ffffff;
+  padding: 48px 20px 64px;
+}
 
+.top-cn-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* スライドバナー */
+.top-banner-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  margin-bottom: 52px;
+  background: #f8fafc;
+}
+
+.top-banner-track {
+  display: flex;
+  transition: transform 0.45s ease;
+  width: 100%;
+}
+
+.top-banner-slide {
+  min-width: 100%;
+  box-sizing: border-box;
+}
+
+.top-banner-slide a,
+.top-banner-slide div {
+  display: block;
+  width: 100%;
+}
+
+.top-banner-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.banner-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: #1a1a1a;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.banner-arrow.prev { left: 12px; }
+.banner-arrow.next { right: 12px; }
+
+.banner-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 0 4px;
+  background: #ffffff;
+}
+
+.banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.banner-dot.is-active {
+  background: #1a1a1a;
+  transform: scale(1.2);
+}
+
+/* 最新お知らせ（最大5件） */
+.top-news-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.top-news-en {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #6c9ec4;
+  margin-bottom: 4px;
+}
+
+.top-news-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.top-news-more {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.top-news-item {
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.top-news-link,
+.top-news-static {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 6px;
+  text-decoration: none;
+  color: #1a1a1a;
+  transition: background-color 0.15s;
+}
+
+.top-news-link:hover {
+  background-color: #f8fafc;
+}
+
+.top-news-date {
+  font-size: 13px;
+  color: #777;
+  flex-shrink: 0;
+}
+
+.top-news-cat {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 3px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.top-news-cat.is-event {
+  background: #e8f2fa;
+  color: #1769aa;
+}
+
+.top-news-cat.is-info {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.top-news-text {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0;
+  flex: 1;
+}
+
+.top-news-arrow {
+  font-size: 16px;
+  color: #888;
+  flex-shrink: 0;
+}
+
+.top-news-loading {
+  padding: 24px 6px;
+  font-size: 13px;
+  color: #666;
+}
+
+@media (max-width: 767px) {
+  .top-campaign-news-section {
+    padding: 32px 16px 48px;
+  }
+
+  .top-banner-slider {
+    margin-bottom: 36px;
+  }
+
+  .banner-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  .top-news-link,
+  .top-news-static {
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 14px 4px;
+  }
+
+  .top-news-text {
+    flex-basis: 100%;
+    font-size: 13.5px;
+  }
+
+  .top-news-arrow {
+    display: none;
+  }
+}
+/* ===== ヘッダー：カートアイコン＋黒丸バッジ ===== */
+.cart-btn.cart-icon-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.cart-btn.cart-icon-btn svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.cart-btn.cart-icon-btn .cart-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: #000000;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* ===== ハンバーガーメニュー最下部：Instagram / LINE 登録エリア ===== */
+.drawer-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawer-nav {
+  flex: 1;
+}
+
+.drawer-sns-footer {
+  padding: 20px 20px 32px;
+  margin-top: 12px;
+  border-top: 1px solid #eeeeee;
+  background: #fafafa;
+}
+
+.drawer-sns-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: #777777;
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+.drawer-sns-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.drawer-sns-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 12px;
+  background: #ffffff;
+  border: 1px solid #d8dee6;
+  border-radius: 4px;
+  color: #1a1a1a;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.drawer-sns-link:hover {
+  background: #f1f5f9;
+  border-color: #1a1a1a;
+}
