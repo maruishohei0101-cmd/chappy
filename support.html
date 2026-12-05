@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>よくあるご質問・お問い合わせ | ACFIT JAPAN</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .support-container {
+      max-width: 860px;
+      margin: 48px auto 80px;
+      padding: 0 20px;
+    }
+    .sec-title {
+      font-size: 20px;
+      font-weight: 600;
+      text-align: center;
+      color: #1a1a1a;
+      margin: 0 0 28px;
+    }
+    .faq-cat-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1b4d72;
+      background: #eef4f9;
+      padding: 10px 16px;
+      border-left: 4px solid #1b4d72;
+      margin: 32px 0 14px;
+    }
+    .faq-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 16px 20px;
+      background: none;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1a1a1a;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #444;
+      border-top: 1px solid #f1f5f9;
+      padding-top: 14px;
+    }
+    .faq-item.is-open .faq-a {
+      display: block;
+    }
+    .faq-link {
+      display: inline-block;
+      margin-top: 8px;
+      color: #1769aa;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    /* お問い合わせ3入口 */
+    .contact-section {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .contact-card {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .contact-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0 0 10px;
+    }
+    .contact-card p {
+      font-size: 12px;
+      line-height: 1.7;
+      color: #555;
+      margin: 0 0 18px;
+    }
+    .contact-btn {
+      display: block;
+      padding: 12px 10px;
+      background: #1a1a1a;
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 4px;
+    }
+    .contact-btn.is-blue {
+      background: #1b4d72;
+    }
+    @media (max-width: 767px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>よくあるご質問・お問い合わせ</h1>
+  </div>
+
+  <main class="support-container">
+
+    <section>
+      <h2 class="sec-title">よくあるご質問</h2>
+
+      <!-- カテゴリ1：商品・購入 -->
+      <h3 class="faq-cat-title">商品・購入について</h3>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>Q. 近くで商品を購入できる店舗はありますか？</span><span>+</span></button>
+        <div class="faq-a">
+          はい、全国の正規取扱サロンにてお買い求めいただけます。「商品を購入したい」の条件で対応サロンを検索できます。<br>
+          <a href="salons.html?mode=purpose" class="faq-link">正規取扱サロンを探すページへ &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>Q. オンラインから直接購入することはできますか？</span><span>+</span></button>
+        <div class="faq-a">
+          はい、公式オンラインストアより全ホームケア商品をご購入いただけます。<br>
+          <a href="products.html" class="faq-link">ホームケア｜オンラインストアへ &rsaquo;</a>
+        </div>
+      </div>
+
+      <!-- カテゴリ2：取扱サロン・施術 -->
+      <h3 class="faq-cat-title">取扱サロン・施術について</h3>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>Q. ブルーピールを受けられるサロンはどこで探せますか？</span><span>+</span></button>
+        <div class="faq-a">
+          正規取扱サロン検索ページにて、エリアや「ブルーピールを受けたい」の目的別に対応店舗をお探しいただけます。<br>
+          <a href="salons.html?mode=purpose" class="faq-link">ブルーピール対応サロンを探す &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>Q. サロン施術メニューにはどのようなものがありますか？</span><span>+</span></button>
+        <div class="faq-a">
+          「ブルーピール」「フリーズドライアンプル」「セキュアアンプル」の3つの専用商材を用いた施術をご提供しております。<br>
+          <a href="salon-menu.html" class="faq-link">サロンケア｜施術メニューを見る &rsaquo;</a>
+        </div>
+      </div>
+
+      <!-- カテゴリ3：サロンへの導入 -->
+      <h3 class="faq-cat-title">サロンへの導入について</h3>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>Q. 商品の販売のみでも導入できますか？</span><span>+</span></button>
+        <div class="faq-a">
+          はい、ブルーピール施術を導入せず、ホームケア商品の販売のみでの導入も可能です。詳しくは導入案内ページをご覧いただくか、導入相談フォームよりお問い合わせください。<br>
+          <a href="for-salons.html" class="faq-link">サロンへの導入をご検討の方へ &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>Q. 講習時間はどれくらいですか？</span><span>+</span></button>
+        <div class="faq-a">
+          ブルーピール導入の対面講習は<strong>6時間</strong>です。カウンセリング・肌の見方・商品選定・ブルーピールの手技・アンプルの使い方まで実践的に学べます。<br>
+          <a href="for-salons.html" class="faq-link">導入の流れ・講習詳細を見る &rsaquo;</a>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-q"><span>Q. 導入後の追加注文はどこからできますか？</span><span>+</span></button>
+        <div class="faq-a">
+          導入済みサロン様専用の鍵付き注文フォームより、オンラインで24時間追加注文が可能です。<br>
+          <a href="https://forms.gle/【導入済みサロン注文フォームID】" target="_blank" rel="noopener" class="faq-link">導入済みサロン様のご注文フォームへ &rsaquo;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- お問い合わせ3つの入口 -->
+    <section class="contact-section">
+      <h2 class="sec-title">お問い合わせ</h2>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div>
+            <h3>導入に関するご相談</h3>
+            <p>新規導入・説明会・施術体験のご希望はこちらからお問い合わせください。</p>
+          </div>
+          <a href="https://sgfm.jp/f/acfitbeanswer2" target="_blank" rel="noopener" class="contact-btn is-blue">導入相談フォームへ</a>
+        </div>
+
+        <div class="contact-card">
+          <div>
+            <h3>その他・一般のお問い合わせ</h3>
+            <p>商品のご使用方法やご注文に関するお問い合わせはこちら。</p>
+          </div>
+          <a href="mailto:acfit@nui-inc.com" class="contact-btn">一般お問い合わせへ</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/products.js"></script>
+  <script>
+    document.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.toggle("is-open");
+        btn.querySelector("span:last-child").textContent = isOpen ? "−" : "+";
+      });
+    });
+  </script>
+</body>
+</html>
