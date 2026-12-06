@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>セキュアアンプル｜サロンケア・施術メニュー | ACFIT JAPAN</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .bp-page {
+      background: #ffffff;
+      color: #1a1a1a;
+      padding-top: 72px;
+    }
+    .bp-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ヒーローエリア */
+    .bp-hero {
+      background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 100%);
+      padding: 64px 20px 56px;
+      border-bottom: 1px solid #e6edf5;
+    }
+    .bp-hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .bp-en-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #2b6cb0;
+      margin-bottom: 12px;
+    }
+    .bp-hero-title {
+      font-family: "YuMincho", "Hiragino Mincho ProN", serif;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+      margin: 0 0 18px;
+      color: #111;
+    }
+    .bp-hero-sub {
+      font-size: 14px;
+      line-height: 1.95;
+      color: #444;
+      margin: 0 0 24px;
+    }
+    .bp-spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bp-spec-tags span {
+      font-size: 12px;
+      padding: 6px 14px;
+      background: #ffffff;
+      border: 1px solid #cbd9e8;
+      color: #1f3b58;
+      font-weight: 500;
+    }
+    .bp-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+      border: 1px solid #e6edf5;
+    }
+
+    /* 共通セクション */
+    .bp-section {
+      padding: 72px 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .bp-sec-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .bp-sec-num {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: #4a769e;
+      margin-bottom: 8px;
+    }
+    .bp-sec-title {
+      font-family: "YuMincho", "Hiragino Mincho ProN", serif;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin: 0 0 14px;
+    }
+    .bp-sec-lead {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #555;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 4つの働きグリッド */
+    .bp-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .bp-4card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .bp-4card .en {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #4a769e;
+      margin-bottom: 8px;
+    }
+    .bp-4card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #1f3b58;
+    }
+    .bp-4card p {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: #555;
+      margin: 0;
+    }
+
+    /* バリア＆クールダウン設計ボックス */
+    .bp-barrier-box {
+      background: #f8fafc;
+      border: 1px solid #d8e3ee;
+      padding: 36px 28px;
+    }
+    .bp-barrier-box h3 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: #1f3b58;
+    }
+    .bp-barrier-desc {
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: #444;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .bp-3pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .bp-pillar-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .bp-pillar-card.is-accent {
+      background: #1f3b58;
+      border-color: #1f3b58;
+      color: #ffffff;
+    }
+    .bp-pillar-card .num {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+    .bp-pillar-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .bp-pillar-card p {
+      font-size: 12.5px;
+      line-height: 1.75;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    /* 施術プロトコル */
+    .bp-protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 28px;
+    }
+    .bp-step-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .bp-step-item.is-highlight {
+      background: #f0f6fc;
+      border-bottom-color: #b8d1ea;
+    }
+    .bp-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1f3b58;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bp-step-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    /* おすすめの肌悩み・活用シーン */
+    .bp-recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .bp-rec-card {
+      border: 1px solid #d8e3ee;
+      background: #ffffff;
+      padding: 24px 20px;
+    }
+    .bp-rec-badge {
+      display: inline-block;
+      background: #1f3b58;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+    }
+    .bp-rec-card h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: #1a1a1a;
+    }
+    .bp-rec-card p {
+      font-size: 13px;
+      line-height: 1.85;
+      color: #444;
+      margin: 0;
+    }
+
+    /* ポイント詳細カード */
+    .bp-agent-header {
+      background: #1f3b58;
+      color: #ffffff;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bp-agent-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+    .bp-agent-header span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .bp-point-card {
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      margin-bottom: 20px;
+      background: #ffffff;
+    }
+    .bp-point-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .bp-point-tag {
+      background: #e8f1fa;
+      color: #1f3b58;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+    }
+    .bp-point-head h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: #1a1a1a;
+    }
+    .bp-point-body {
+      font-size: 13.5px;
+      line-height: 1.9;
+      color: #333;
+    }
+
+    /* 注釈・下部CTA */
+    .bp-legal-note {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #666;
+      background: #f8fafc;
+      padding: 18px 20px;
+      margin-top: 32px;
+    }
+    .bp-cta-section {
+      padding: 64px 20px 88px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .bp-cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .bp-btn-primary {
+      display: inline-block;
+      padding: 16px 36px;
+      background: #1f3b58;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .bp-btn-outline {
+      display: inline-block;
+      padding: 16px 36px;
+      background: #ffffff;
+      color: #1a1a1a;
+      border: 1px solid #1a1a1a;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .floating-back-shop {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1a1a1a;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 6px 2px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    @media (max-width: 767px) {
+      .bp-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .bp-4grid,
+      .bp-3pillars,
+      .bp-recommend-grid {
+        grid-template-columns: 1fr;
+      }
+      .bp-protocol-grid {
+        grid-template-columns: 1fr;
+      }
+      .bp-btn-primary,
+      .bp-btn-outline {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .floating-back-shop {
+        right: 16px;
+        bottom: 16px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+
+  <!-- ヒーローセクション -->
+  <section class="bp-hero">
+    <div class="bp-hero-inner">
+      <div>
+        <span class="bp-en-label">SALON TREATMENT / SECURE AMPOULE</span>
+        <h1 class="bp-hero-title">セキュアアンプル<br>（SECURE AMPOULE）</h1>
+        <p class="bp-hero-sub">
+          外的ストレスや乾燥、皮脂バランスの乱れによって敏感に傾いた肌を穏やかに落ち着かせ、うるおいの保護膜でバリア環境を整えるプロフェッショナル向け鎮静・コンディショニングプログラムです。
+        </p>
+        <div class="bp-spec-tags">
+          <span>敏感・ゆらぎ肌集中鎮静</span>
+          <span>熱感クールダウン＆バリア保護</span>
+          <span>皮脂・水分バランス調整</span>
+        </div>
+      </div>
+      <div class="bp-hero-img">
+        <img src="../images/secure/1.jpg" alt="ACFIT セキュアアンプル">
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. コンセプト・4つの働き -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">01 / CONCEPT &amp; CONDITIONING</span>
+        <h2 class="bp-sec-title">ゆらぎやすい肌を穏やかに守り、すこやかな素肌環境へ</h2>
+        <p class="bp-sec-lead">
+          ACFITが大切にする「肌の熱感に目を向けること」「うるおいのバリアを守ること」「肌のマイクロバイオームに着目すること」の3つの視点を体現し、デリケートな肌をやさしく整えます。
+        </p>
+      </div>
+
+      <div class="bp-4grid">
+        <div class="bp-4card">
+          <span class="en">SOOTHING</span>
+          <h3>穏やかな鎮静ケア</h3>
+          <p>乾燥や摩擦、環境ストレスで敏感になった肌を心地よく落ち着かせます。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">BARRIER CARE</span>
+          <h3>うるおいバリア保護</h3>
+          <p>角質層の水分蒸発を防ぎ、外部刺激にゆらぎにくい保護膜をサポートします。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">SEBUM CONTROL</span>
+          <h3>皮脂・水分バランス</h3>
+          <p>テカリや毛穴詰まりの原因となる過剰な皮脂と乾燥のアンバランスを整えます。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">COOLING</span>
+          <h3>熱感クールダウン</h3>
+          <p>ほてりや赤みが出やすい肌をひんやりと心地よく整え、澄んだ肌印象へ。</p>
+        </div>
+      </div>
+
+      <div class="bp-barrier-box">
+        <h3>セキュアアンプル 3段階バリアコンディショニング</h3>
+        <p class="bp-barrier-desc">
+          トラブルを繰り返しやすい肌は、角質層の水分不足とバリア機能の低下により外的刺激を受けやすい状態にあります。セキュアアンプルは3つのステップで肌環境を安定へ導きます。
+        </p>
+        <div class="bp-3pillars">
+          <div class="bp-pillar-card">
+            <span class="num">STEP 01 / CALM</span>
+            <h4>刺激・ほてりを落ち着かせる</h4>
+            <p>植物由来整肌成分と発酵エキスが、ゆらいだ肌を穏やかにクールダウンします。</p>
+          </div>
+          <div class="bp-pillar-card">
+            <span class="num">STEP 02 / BALANCE</span>
+            <h4>水分・油分の均衡を整える</h4>
+            <p>ベタつきを抑えながら角質層へ水分を補い、健やかな肌フローラ環境を支えます。</p>
+          </div>
+          <div class="bp-pillar-card is-accent">
+            <span class="num">STEP 03 / PROTECT</span>
+            <h4>うるおい保護膜で守り抜く</h4>
+            <p>デリケートな肌表面をやさしく包み込み、施術後も安定したコンディションを維持します。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. サロン施術プロトコル -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">02 / TREATMENT PROTOCOL</span>
+        <h2 class="bp-sec-title">セキュアアンプル 施術工程（全8ステップ）</h2>
+        <p class="bp-sec-lead">
+          摩擦や刺激を最小限に抑えながら、敏感な肌を丁寧に鎮静・保湿するサロン専用プロトコルです。
+        </p>
+      </div>
+
+      <div class="bp-protocol-grid">
+        <div class="bp-step-item">
+          <span class="bp-step-num">01</span>
+          <span class="bp-step-text">クレンザーで肌をこすらずやさしく汚れをオフ</span>
+        </div>
+        <div class="bp-step-item is-highlight">
+          <span class="bp-step-num">05</span>
+          <span class="bp-step-text">V-SANG ジェルを重ねてクールダウン＆鎮静サポート</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">02</span>
+          <span class="bp-step-text">V-SANG トナーで肌表面のpHとキメを穏やかに整える</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">06</span>
+          <span class="bp-step-text">V-SANG パックで水分補給と集中鎮静ケア（O2ドーム併用可）</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">03</span>
+          <span class="bp-step-text">スキンブースターを塗布して角質層を柔らかく整える</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">07</span>
+          <span class="bp-step-text">やわらかなスポンジ等で刺激を与えないよう優しく拭き取り</span>
+        </div>
+        <div class="bp-step-item is-highlight">
+          <span class="bp-step-num">04</span>
+          <span class="bp-step-text">セキュアアンプルを気になる部位・全顔へたっぷり塗布・浸透</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">08</span>
+          <span class="bp-step-text">V-SANG クリームでうるおい保護膜をつくり仕上げ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. おすすめの肌悩み・サロン活用シーン -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">03 / RECOMMENDED FOR</span>
+        <h2 class="bp-sec-title">このようなお悩み・施術メニューに最適</h2>
+      </div>
+
+      <div class="bp-recommend-grid">
+        <div class="bp-rec-card">
+          <span class="bp-rec-badge">CASE 01 / ゆらぎ・敏感肌</span>
+          <h3>季節の変わり目やマスク摩擦で荒れやすい肌へ</h3>
+          <p>普段のスキンケアでもピリピリしやすい方や、乾燥による赤み・ほてりが出やすいデリケートな肌を穏やかに整えるベースケアとして最適です。</p>
+        </div>
+        <div class="bp-rec-card">
+          <span class="bp-rec-badge">CASE 02 / 皮脂・トラブル傾向肌</span>
+          <h3>毛穴の開きや皮脂バランスが乱れがちな肌へ</h3>
+          <p>過剰な皮脂分泌とインナードライが混在する肌に対し、ベタつきを抑えながら必要な水分を補給し、清潔で落ち着いた肌印象へ導きます。</p>
+        </div>
+        <div class="bp-rec-card">
+          <span class="bp-rec-badge">CASE 03 / 導入前の土台づくり</span>
+          <h3>ピーリング前のバリアコンディショニングに</h3>
+          <p>まず肌バリアの土台を安定させてから段階的な角質ケアへ進みたいお客様へのファーストステップ施術としても幅広く活用いただけます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 処方設計のこだわり -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">04 / FORMULA DESIGN</span>
+        <h2 class="bp-sec-title">セキュアアンプル 3つの特徴</h2>
+      </div>
+
+      <div class="bp-agent-header">
+        <h3>ACFIT セキュアアンプル プログラム</h3>
+        <span>鎮静コンディショニング × バリア保護 × マイクロバイオーム発想</span>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 01</span>
+          <h4>デリケートな肌に寄り添う穏やかな鎮静・整肌処方</h4>
+        </div>
+        <div class="bp-point-body">
+          外部環境の変化や乾燥によって過敏になりやすい肌を第一に考えたマイルド設計。刺激感を抑えながら肌にすっとなじみ、ほてりや赤みが気になる肌を心地よく落ち着かせます。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 02</span>
+          <h4>発酵由来成分・植物エキスによる肌バランスサポート</h4>
+        </div>
+        <div class="bp-point-body">
+          肌との親和性に優れた発酵ろ過物と植物由来整肌エキスを組み合わせ、すこやかな肌のマイクロバイオーム環境と水分・油分バランスをサポート。トラブルを繰り返しやすい肌の土台づくりを支えます。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 03</span>
+          <h4>サロン施術からホームケア連携まで一貫したバリアケア</h4>
+        </div>
+        <div class="bp-point-body">
+          サロンでの集中鎮静トリートメントで肌を整えたあと、ご自宅でも同シリーズのスキンブースターやラクトケアアンプル・クリームと組み合わせてお使いいただくことで、安定したすこやかな素肌を長くキープできます。
+        </div>
+      </div>
+
+      <p class="bp-legal-note">
+        ※本ページに記載されている内容は、化粧品およびエステティックサロン向け施術プログラムとしての特徴・お手入れ工程を説明するものです。医薬品医療機器等法上の効能・効果を保証するものではなく、医療行為ではありません。
+      </p>
+    </div>
+  </section>
+
+  <!-- 下部CTA -->
+  <section class="bp-cta-section">
+    <div class="bp-container">
+      <span class="bp-sec-num">SALON EXPERIENCE &amp; PARTNER</span>
+      <h2 class="bp-sec-title">施術のご体験・サロン導入について</h2>
+      <p class="bp-sec-lead">
+        お近くの正規取扱サロンにて、お肌状態に合わせたカウンセリングと施術をご体験いただけます。<br>
+        サロン様向けの新規導入・講習については導入案内ページをご覧ください。
+      </p>
+      <div class="bp-cta-buttons">
+        <a href="../salons.html?mode=area" class="bp-btn-primary">正規取扱サロンを探す &rsaquo;</a>
+        <a href="../for-salons.html" class="bp-btn-outline">サロン導入・講習案内を見る &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<a href="../salon-menu.html" class="floating-back-shop">施術メニュー一覧へ戻る</a>
+
+<script src="../js/products.js"></script>
+</body>
+</html>

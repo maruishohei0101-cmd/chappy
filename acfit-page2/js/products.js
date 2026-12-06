@@ -4432,7 +4432,7 @@ function updateCartBadge() {
 // 共通ヘッダー・ハンバーガーメニュー・カートドロワー・フッターの初期化
 document.addEventListener("DOMContentLoaded", () => {
   // /low/ フォルダ内のページを開いている場合は自動で "../" を付与
-  const basePath = window.location.pathname.includes("/low/") ? "../" : "";
+const basePath = (window.location.pathname.includes("/low/") || window.location.pathname.includes("/salons/")) ? "../" : "";
 
   // ハンバーガーメニュー内の商品リスト自動生成（右側にサムネイル画像）
   const productMenuItemsHTML = Object.values(PRODUCTS_DATA).map(p => `
@@ -4507,9 +4507,10 @@ document.addEventListener("DOMContentLoaded", () => {
             <span class="acc-icon">+</span>
           </button>
           <ul class="drawer-sub-list">
-            <li><a href="${basePath}salon-menu.html#bluepeel" class="drawer-sub-text-link">ブルーピール<span>&rsaquo;</span></a></li>
-            <li><a href="${basePath}salon-menu.html#freeze-dried" class="drawer-sub-text-link">フリーズドライアンプル<span>&rsaquo;</span></a></li>
-            <li><a href="${basePath}salon-menu.html#secure" class="drawer-sub-text-link">セキュアアンプル<span>&rsaquo;</span></a></li>
+            <li><a href="${basePath}salon-menu.html" class="drawer-sub-text-link"><span>すべて見る</span><span>&rsaquo;</span></a></li>           
+            <li><a href="${basePath}salons/bluepeel.html" class="drawer-sub-text-link">ブルーピール<span>&rsaquo;</span></a></li>
+            <li><a href="${basePath}salons/freeze-dried.html" class="drawer-sub-text-link">フリーズドライアンプル<span>&rsaquo;</span></a></li>
+            <li><a href="${basePath}salons/secure.html" class="drawer-sub-text-link">セキュアアンプル<span>&rsaquo;</span></a></li>
           </ul>
         </li>
 
@@ -4909,7 +4910,7 @@ function renderCartDrawer() {
   const cart = getCart();
   const bodyEl = document.getElementById("cart-items-body");
   const footerEl = document.getElementById("cart-drawer-footer");
-  const imgPrefix = window.location.pathname.includes("/low/") ? "../" : "";
+const imgPrefix = (window.location.pathname.includes("/low/") || window.location.pathname.includes("/salons/")) ? "../" : "";
 
   if (cart.length === 0) {
     bodyEl.innerHTML = `<p class="empty-cart">カートに商品は入っていません。</p>`;

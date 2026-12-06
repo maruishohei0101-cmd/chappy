@@ -1406,6 +1406,13 @@ img {
   overflow: hidden;
 }
 
+.about-hero-section2 {
+  position: relative;
+  width: 100%;
+  padding: 20px 20px;
+  text-align: center;
+  }
+
 /* ===== ABOUT US セクション洗練調整 ===== */
 .about-hero-inner {
   max-width: 820px;

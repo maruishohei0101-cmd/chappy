@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>フリーズドライアンプル｜サロンケア・施術メニュー | ACFIT JAPAN</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .bp-page {
+      background: #ffffff;
+      color: #1a1a1a;
+      padding-top: 72px;
+    }
+    .bp-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ヒーローエリア */
+    .bp-hero {
+      background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 100%);
+      padding: 64px 20px 56px;
+      border-bottom: 1px solid #e6edf5;
+    }
+    .bp-hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .bp-en-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #2b6cb0;
+      margin-bottom: 12px;
+    }
+    .bp-hero-title {
+      font-family: "YuMincho", "Hiragino Mincho ProN", serif;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+      margin: 0 0 18px;
+      color: #111;
+    }
+    .bp-hero-sub {
+      font-size: 14px;
+      line-height: 1.95;
+      color: #444;
+      margin: 0 0 24px;
+    }
+    .bp-spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bp-spec-tags span {
+      font-size: 12px;
+      padding: 6px 14px;
+      background: #ffffff;
+      border: 1px solid #cbd9e8;
+      color: #1f3b58;
+      font-weight: 500;
+    }
+    .bp-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+      border: 1px solid #e6edf5;
+    }
+
+    /* 共通セクション */
+    .bp-section {
+      padding: 72px 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .bp-sec-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .bp-sec-num {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: #4a769e;
+      margin-bottom: 8px;
+    }
+    .bp-sec-title {
+      font-family: "YuMincho", "Hiragino Mincho ProN", serif;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin: 0 0 14px;
+    }
+    .bp-sec-lead {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #555;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 4つの働きグリッド */
+    .bp-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .bp-4card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .bp-4card .en {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #4a769e;
+      margin-bottom: 8px;
+    }
+    .bp-4card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #1f3b58;
+    }
+    .bp-4card p {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: #555;
+      margin: 0;
+    }
+
+    /* フレッシュ処方メカニズムボックス */
+    .bp-mechanism-box {
+      background: #f8fafc;
+      border: 1px solid #d8e3ee;
+      padding: 36px 28px;
+    }
+    .bp-mechanism-box h3 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: #1f3b58;
+    }
+    .bp-mechanism-desc {
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: #444;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .bp-mix-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .bp-mix-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    .bp-mix-card.is-accent {
+      background: #1f3b58;
+      border-color: #1f3b58;
+      color: #ffffff;
+    }
+    .bp-mix-card .step-label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+    .bp-mix-card h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .bp-mix-card p {
+      font-size: 12.5px;
+      line-height: 1.7;
+      margin: 0;
+      opacity: 0.9;
+    }
+    .bp-mix-symbol {
+      font-size: 22px;
+      font-weight: 600;
+      color: #1f3b58;
+      text-align: center;
+    }
+
+    /* 施術プロトコル */
+    .bp-protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 28px;
+    }
+    .bp-step-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .bp-step-item.is-highlight {
+      background: #f0f6fc;
+      border-bottom-color: #b8d1ea;
+    }
+    .bp-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1f3b58;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bp-step-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    /* おすすめの肌悩み・サロン活用シーン */
+    .bp-recommend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .bp-rec-card {
+      border: 1px solid #d8e3ee;
+      background: #ffffff;
+      padding: 24px 20px;
+    }
+    .bp-rec-badge {
+      display: inline-block;
+      background: #1f3b58;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+    }
+    .bp-rec-card h3 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 10px;
+      color: #1a1a1a;
+    }
+    .bp-rec-card p {
+      font-size: 13px;
+      line-height: 1.85;
+      color: #444;
+      margin: 0;
+    }
+
+    /* ポイント詳細カード */
+    .bp-agent-header {
+      background: #1f3b58;
+      color: #ffffff;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bp-agent-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+    .bp-agent-header span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .bp-point-card {
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      margin-bottom: 20px;
+      background: #ffffff;
+    }
+    .bp-point-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .bp-point-tag {
+      background: #e8f1fa;
+      color: #1f3b58;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+    }
+    .bp-point-head h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: #1a1a1a;
+    }
+    .bp-point-body {
+      font-size: 13.5px;
+      line-height: 1.9;
+      color: #333;
+    }
+
+    /* 注釈・下部CTA */
+    .bp-legal-note {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #666;
+      background: #f8fafc;
+      padding: 18px 20px;
+      margin-top: 32px;
+    }
+    .bp-cta-section {
+      padding: 64px 20px 88px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .bp-cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .bp-btn-primary {
+      display: inline-block;
+      padding: 16px 36px;
+      background: #1f3b58;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .bp-btn-outline {
+      display: inline-block;
+      padding: 16px 36px;
+      background: #ffffff;
+      color: #1a1a1a;
+      border: 1px solid #1a1a1a;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .floating-back-shop {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1a1a1a;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 6px 2px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    @media (max-width: 767px) {
+      .bp-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .bp-4grid,
+      .bp-recommend-grid {
+        grid-template-columns: 1fr;
+      }
+      .bp-protocol-grid {
+        grid-template-columns: 1fr;
+      }
+      .bp-mix-flow {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .bp-btn-primary,
+      .bp-btn-outline {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .floating-back-shop {
+        right: 16px;
+        bottom: 16px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+
+  <!-- ヒーローセクション -->
+  <section class="bp-hero">
+    <div class="bp-hero-inner">
+      <div>
+        <span class="bp-en-label">SALON TREATMENT / FREEZE-DRIED AMPOULE</span>
+        <h1 class="bp-hero-title">フリーズドライアンプル<br>（FREEZE-DRIED AMPOULE）</h1>
+        <p class="bp-hero-sub">
+          繊細な美容成分を凍結乾燥（フリーズドライ）技術によって新鮮な状態のまま閉じ込め、施術直前に専用ソリューションと溶解させて使用するプロフェッショナル向け集中保湿・ハリケアプログラムです。
+        </p>
+        <div class="bp-spec-tags">
+          <span>施術直前溶解フレッシュ処方</span>
+          <span>角質層への濃密水分チャージ</span>
+          <span>単体導入・ピーリング後ケア対応</span>
+        </div>
+      </div>
+      <div class="bp-hero-img">
+        <img src="../images/dried/1.jpg" alt="ACFIT フリーズドライアンプル">
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. コンセプト・4つの働き -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">01 / CONCEPT &amp; BENEFITS</span>
+        <h2 class="bp-sec-title">つくりたての濃密なうるおいを、角質層のすみずみへ</h2>
+        <p class="bp-sec-lead">
+          水分を含んだ状態では変質・低下しやすいデリケートな美容成分を、低温・真空下で乾燥固定。施術の瞬間に溶かし出すことで、みずみずしくフレッシュなコンディションのまま肌へ届けます。
+        </p>
+      </div>
+
+      <div class="bp-4grid">
+        <div class="bp-4card">
+          <span class="en">FRESHNESS</span>
+          <h3>施術直前の溶解設計</h3>
+          <p>使用する直前に液剤と混ぜ合わせることで、成分本来の鮮度を保ったまま塗布できます。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">DEEP MOISTURE</span>
+          <h3>角質層への集中保湿</h3>
+          <p>乾燥でごわついた角質層にすっとなじみ、内側から満たされるようなうるおいを与えます。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">ELASTICITY</span>
+          <h3>ふっくらとしたハリ感</h3>
+          <p>キメの一つひとつにうるおいを抱え込ませ、弾むようなハリ・ツヤ印象へ導きます。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">GENTLE CARE</span>
+          <h3>低刺激・ゆらぎ肌対応</h3>
+          <p>余分な防腐剤負担を抑えたシンプル処方で、デリケートな肌状態のケアにも組み込めます。</p>
+        </div>
+      </div>
+
+      <div class="bp-mechanism-box">
+        <h3>フリーズドライ（凍結乾燥）製法のメカニズム</h3>
+        <p class="bp-mechanism-desc">
+          熱を加えずに急速凍結・真空乾燥させることで、美容成分の立体構造や働きを損なわずに固体化。施術時に専用ソリューションと合わせることで、瞬時に高濃度美容液へと戻ります。
+        </p>
+        <div class="bp-mix-flow">
+          <div class="bp-mix-card">
+            <span class="step-label">AGENT 01 / SOLID</span>
+            <h4>フリーズドライパウダー</h4>
+            <p>美容成分を低温乾燥で凝縮し、酸化や劣化を防いでフレッシュに保持。</p>
+          </div>
+          <div class="bp-mix-symbol">＋</div>
+          <div class="bp-mix-card">
+            <span class="step-label">AGENT 02 / LIQUID</span>
+            <h4>専用溶解ソリューション</h4>
+            <p>肌なじみを高めるベース保湿液がパウダーを均一かつ瞬時に溶解。</p>
+          </div>
+          <div class="bp-mix-symbol">＝</div>
+          <div class="bp-mix-card is-accent">
+            <span class="step-label">FRESH SERUM</span>
+            <h4>濃密フレッシュアンプル</h4>
+            <p>開封・混合した瞬間が最も新鮮。角質層へダイレクトにうるおいを補給。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. サロン施術プロトコル -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">02 / TREATMENT PROTOCOL</span>
+        <h2 class="bp-sec-title">フリーズドライアンプル 施術工程（全8ステップ）</h2>
+        <p class="bp-sec-lead">
+          単体での集中保湿フェイシャルとしてはもちろん、ピーリング施術後の水分補給・鎮静ステップとしても活用できるサロン専用プロトコルです。
+        </p>
+      </div>
+
+      <div class="bp-protocol-grid">
+        <div class="bp-step-item">
+          <span class="bp-step-num">01</span>
+          <span class="bp-step-text">クレンザーでメイク・皮脂汚れをやさしく落とす</span>
+        </div>
+        <div class="bp-step-item is-highlight">
+          <span class="bp-step-num">05</span>
+          <span class="bp-step-text">溶解したフリーズドライアンプルを全顔に丁寧に入れ込む</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">02</span>
+          <span class="bp-step-text">V-SANG トナーで肌表面のキメと水分バランスを整える</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">06</span>
+          <span class="bp-step-text">ハンドプレスまたは導入機器（エレクトロポレーション等）で浸透補助</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="step-num">03</span>
+          <span class="bp-step-text">スキンブースターを塗布して角質層の受け入れ環境を整える</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">07</span>
+          <span class="bp-step-text">V-SANG ジェル・パックでうるおいを閉じ込めながら鎮静ケア</span>
+        </div>
+        <div class="bp-step-item is-highlight">
+          <span class="bp-step-num">04</span>
+          <span class="bp-step-text">施術直前にアンプルと専用ソリューションを混合・溶解する</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">08</span>
+          <span class="bp-step-text">V-SANG クリームを塗布してバリア保護仕上げ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. おすすめの肌悩み・サロン活用シーン -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">03 / RECOMMENDED FOR</span>
+        <h2 class="bp-sec-title">このようなお悩み・施術メニューに最適</h2>
+      </div>
+
+      <div class="bp-recommend-grid">
+        <div class="bp-rec-card">
+          <span class="bp-rec-badge">CASE 01 / 乾燥・ハリ不足</span>
+          <h3>インナードライ・キメの乱れが気になる肌へ</h3>
+          <p>通常の化粧水や美容液ではうるおいが続きにくい乾燥肌に対し、濃密な水分と保湿成分を角質層までしっかり届け、ふっくらとしたツヤ肌へ整えます。</p>
+        </div>
+        <div class="bp-rec-card">
+          <span class="bp-rec-badge">CASE 02 / ピーリング後ケア</span>
+          <h3>ブルーピール施術後のアフターチャージに</h3>
+          <p>角質ケアを行った直後の吸収が高まった肌へフレッシュな美容成分を補給することで、乾燥感を和らげながらなめらかなコンディションへ導きます。</p>
+        </div>
+        <div class="bp-rec-card">
+          <span class="bp-rec-badge">CASE 03 / 大切な日の前ケア</span>
+          <h3>ダウンタイムを抑えた即戦力フェイシャルとして</h3>
+          <p>剥離や刺激を伴わないやさしい保湿・整肌ケアのため、ブライダルやイベント直前の集中メンテナンスメニューとしても提案しやすいプログラムです。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 処方設計のこだわり -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">04 / FORMULA DESIGN</span>
+        <h2 class="bp-sec-title">フリーズドライアンプル 3つの特徴</h2>
+      </div>
+
+      <div class="bp-agent-header">
+        <h3>ACFIT フリーズドライアンプル プログラム</h3>
+        <span>高鮮度凍結乾燥処方 × バリア保湿 × 機器導入対応</span>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 01</span>
+          <h4>熱ダメージを与えない低温真空凍結乾燥技術</h4>
+        </div>
+        <div class="bp-point-body">
+          製造工程で高温加熱を行わず、急速凍結後に真空状態で水分のみを昇華させるフリーズドライ製法を採用。デリケートな保湿・整肌成分の品質を損なうことなく、開封するその瞬間までフレッシュな状態で保管できます。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 02</span>
+          <h4>角質層の水分保持とキメ整肌を両立するバランス設計</h4>
+        </div>
+        <div class="bp-point-body">
+          肌表面をただ油分で覆うのではなく、角質層のすみずみまでみずみずしい水分を行き渡らせたうえで、うるおいバリアをサポート。乾燥による小じわやくすみ感をケアし、透明感のあるなめらかな手触りへ整えます。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 03</span>
+          <h4>ハンド施術から各種美容機器導入まで幅広く対応</h4>
+        </div>
+        <div class="bp-point-body">
+          とろみと肌なじみのバランスに優れたテクスチャー設計のため、丁寧なハンドプレスによる浸透ケアはもちろん、エレクトロポレーションやイオン導入などのサロン機器と組み合わせたスペシャルメニューにも柔軟に対応します。
+        </div>
+      </div>
+
+      <p class="bp-legal-note">
+        ※本ページに記載されている内容は、化粧品およびエステティックサロン向け施術プログラムとしての特徴・お手入れ工程を説明するものです。医薬品医療機器等法上の効能・効果を保証するものではなく、医療行為ではありません。
+      </p>
+    </div>
+  </section>
+
+  <!-- 下部CTA -->
+  <section class="bp-cta-section">
+    <div class="bp-container">
+      <span class="bp-sec-num">SALON EXPERIENCE &amp; PARTNER</span>
+      <h2 class="bp-sec-title">施術のご体験・サロン導入について</h2>
+      <p class="bp-sec-lead">
+        お近くの正規取扱サロンにて、お肌状態に合わせたカウンセリングと施術をご体験いただけます。<br>
+        サロン様向けの新規導入・講習については導入案内ページをご覧ください。
+      </p>
+      <div class="bp-cta-buttons">
+        <a href="../salons.html?mode=area" class="bp-btn-primary">正規取扱サロンを探す &rsaquo;</a>
+        <a href="../for-salons.html" class="bp-btn-outline">サロン導入・講習案内を見る &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<a href="../salon-menu.html" class="floating-back-shop">施術メニュー一覧へ戻る</a>
+
+<script src="../js/products.js"></script>
+</body>
+</html>

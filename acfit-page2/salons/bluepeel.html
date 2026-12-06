@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>V-SANG BETA-G ブルーピール｜サロンケア・施術メニュー | ACFIT JAPAN</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .bp-page {
+      background: #ffffff;
+      color: #1a1a1a;
+      padding-top: 72px;
+    }
+    .bp-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ヒーローエリア */
+    .bp-hero {
+      background: linear-gradient(180deg, #f3f7fb 0%, #ffffff 100%);
+      padding: 64px 20px 56px;
+      border-bottom: 1px solid #e6edf5;
+    }
+    .bp-hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .bp-en-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #2b6cb0;
+      margin-bottom: 12px;
+    }
+    .bp-hero-title {
+      font-family: "YuMincho", "Hiragino Mincho ProN", serif;
+      font-size: clamp(24px, 3.6vw, 34px);
+      font-weight: 500;
+      line-height: 1.45;
+      letter-spacing: 0.08em;
+      margin: 0 0 18px;
+      color: #111;
+    }
+    .bp-hero-sub {
+      font-size: 14px;
+      line-height: 1.95;
+      color: #444;
+      margin: 0 0 24px;
+    }
+    .bp-spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bp-spec-tags span {
+      font-size: 12px;
+      padding: 6px 14px;
+      background: #ffffff;
+      border: 1px solid #cbd9e8;
+      color: #1f3b58;
+      font-weight: 500;
+    }
+    .bp-hero-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+      border: 1px solid #e6edf5;
+    }
+
+    /* 共通セクション */
+    .bp-section {
+      padding: 72px 0;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .bp-sec-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .bp-sec-num {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: #4a769e;
+      margin-bottom: 8px;
+    }
+    .bp-sec-title {
+      font-family: "YuMincho", "Hiragino Mincho ProN", serif;
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin: 0 0 14px;
+    }
+    .bp-sec-lead {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #555;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* 4つの働きグリッド */
+    .bp-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .bp-4card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .bp-4card .en {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #4a769e;
+      margin-bottom: 8px;
+    }
+    .bp-4card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: #1f3b58;
+    }
+    .bp-4card p {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: #555;
+      margin: 0;
+    }
+
+    /* ターンオーバー比較ボックス */
+    .bp-turnover-box {
+      background: #f8fafc;
+      border: 1px solid #d8e3ee;
+      padding: 36px 28px;
+    }
+    .bp-turnover-box h3 {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: #1f3b58;
+    }
+    .bp-turnover-desc {
+      text-align: center;
+      font-size: 13.5px;
+      line-height: 1.85;
+      color: #444;
+      max-width: 660px;
+      margin: 0 auto 28px;
+    }
+    .bp-cycle-compare {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+    .bp-cycle-circle {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+    }
+    .bp-cycle-circle.is-blue {
+      background: #1f3b58;
+      border-color: #1f3b58;
+      color: #ffffff;
+    }
+    .bp-cycle-circle .label {
+      font-size: 11.5px;
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+    .bp-cycle-circle .days {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .bp-cycle-arrow {
+      font-size: 26px;
+      color: #1f3b58;
+    }
+    .bp-cycle-note {
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #333;
+      background: #ffffff;
+      padding: 14px 18px;
+      border: 1px solid #e2e8f0;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* 10ステップ施術プロトコル */
+    .bp-protocol-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 28px;
+    }
+    .bp-step-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .bp-step-item.is-highlight {
+      background: #f0f6fc;
+      border-bottom-color: #b8d1ea;
+    }
+    .bp-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #1f3b58;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .bp-step-text {
+      font-size: 14px;
+      font-weight: 500;
+      color: #1a1a1a;
+    }
+
+    /* 施術後の肌変化タイムライン */
+    .bp-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .bp-time-card {
+      border: 1px solid #d8e3ee;
+      background: #ffffff;
+      padding: 20px 16px;
+    }
+    .bp-time-badge {
+      display: inline-block;
+      background: #1f3b58;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+    .bp-time-card ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #333;
+    }
+    .bp-hourly-list {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 24px;
+    }
+    .bp-hourly-item strong {
+      display: block;
+      font-size: 13.5px;
+      color: #1f3b58;
+      margin-bottom: 3px;
+    }
+    .bp-hourly-item span {
+      font-size: 12.5px;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    /* 2剤構成：第1剤（パウダー）＆ 第2剤（アクティベーター） */
+    .bp-agent-header {
+      background: #1f3b58;
+      color: #ffffff;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .bp-agent-header h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      letter-spacing: 0.05em;
+    }
+    .bp-agent-header span {
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .bp-point-card {
+      border: 1px solid #e2e8f0;
+      padding: 24px;
+      margin-bottom: 20px;
+      background: #ffffff;
+    }
+    .bp-point-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eef2f6;
+    }
+    .bp-point-tag {
+      background: #e8f1fa;
+      color: #1f3b58;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      letter-spacing: 0.08em;
+    }
+    .bp-point-head h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0;
+      color: #1a1a1a;
+    }
+    .bp-point-body {
+      font-size: 13.5px;
+      line-height: 1.9;
+      color: #333;
+    }
+    .bp-sub-grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .bp-mini-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 16px;
+    }
+    .bp-mini-box h5 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1f3b58;
+      margin: 0 0 8px;
+    }
+    .bp-mini-box p {
+      font-size: 12.5px;
+      line-height: 1.75;
+      color: #444;
+      margin: 0;
+    }
+
+    /* ビタミン・アミノ酸一覧グリッド */
+    .bp-comp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .bp-comp-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .bp-comp-item strong {
+      display: block;
+      color: #1f3b58;
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
+    /* 注釈・下部CTA */
+    .bp-legal-note {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #666;
+      background: #f8fafc;
+      padding: 18px 20px;
+      margin-top: 32px;
+    }
+    .bp-cta-section {
+      padding: 64px 20px 88px;
+      text-align: center;
+      background: #f8fafc;
+    }
+    .bp-cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    .bp-btn-primary {
+      display: inline-block;
+      padding: 16px 36px;
+      background: #1f3b58;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .bp-btn-outline {
+      display: inline-block;
+      padding: 16px 36px;
+      background: #ffffff;
+      color: #1a1a1a;
+      border: 1px solid #1a1a1a;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+    }
+    .floating-back-shop {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 900;
+      background: rgba(255, 255, 255, 0.94);
+      color: #1a1a1a;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 6px 2px;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    @media (max-width: 767px) {
+      .bp-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .bp-4grid,
+      .bp-timeline-grid,
+      .bp-sub-grid3 {
+        grid-template-columns: 1fr;
+      }
+      .bp-protocol-grid,
+      .bp-hourly-list {
+        grid-template-columns: 1fr;
+      }
+      .bp-comp-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bp-cycle-compare {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .bp-cycle-arrow {
+        transform: rotate(90deg);
+      }
+      .bp-btn-primary,
+      .bp-btn-outline {
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .floating-back-shop {
+        right: 16px;
+        bottom: 16px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main>
+
+  <!-- ヒーローセクション -->
+  <section class="bp-hero">
+    <div class="bp-hero-inner">
+      <div>
+        <span class="bp-en-label">SALON TREATMENT / V-SANG BETA-G</span>
+        <h1 class="bp-hero-title">ブルーピールソリューション</h1>
+        <p class="bp-hero-sub">
+          精製された天然マイクロニードル（加水分解カイメン）を含む「パウダー」と、植物エキス・発酵ろ液・ビタミン複合体を配合した「アクティベーター」の2剤を組み合わせて使用する、プロフェッショナル向けサロンピーリングプログラムです。
+        </p>
+        <div class="bp-spec-tags">
+          <span>2剤混合タイプ（パウダー 1g×5 ／ アクティベーター 6ml×5）</span>
+          <span>不純物99%除去スピキュール</span>
+          <span>焼成カラミン＆青色植物エキス配合</span>
+        </div>
+      </div>
+      <div class="bp-hero-img">
+        <img src="../images/Bluepeel/1.png" alt="V-SANG BETA-G ブルーピール ソリューション">
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. ピーリングとは・ターンオーバー -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">01 / CONCEPT &amp; TURNOVER</span>
+        <h2 class="bp-sec-title">透明感のある、なめらかな肌キメへ</h2>
+        <p class="bp-sec-lead">
+          年齢や乾燥・外部ストレスによって乱れがちな角質リズムに着目し、古い角質をやさしくケアしながら、うるおい・ハリ・キメの整ったすこやかな素肌環境をサポートします。
+        </p>
+      </div>
+
+      <div class="bp-4grid">
+        <div class="bp-4card">
+          <span class="en">EXFOLIATION</span>
+          <h3>古い角質のケア</h3>
+          <p>蓄積した不要な角質や毛穴汚れをオフし、なめらかな手触りへ整えます。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">BALANCE</span>
+          <h3>油分・水分の調整</h3>
+          <p>乾燥や過剰な皮脂分泌によるゆらぎを整え、みずみずしい肌バランスへ。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">FIRMING</span>
+          <h3>ハリ・弾力ケア</h3>
+          <p>角質層へのアプローチと保湿ケアにより、ふっくらとしたハリ感を支えます。</p>
+        </div>
+        <div class="bp-4card">
+          <span class="en">BRIGHTENING</span>
+          <h3>キメ・ツヤ印象</h3>
+          <p>乾燥によるくすみ感をケアし、明るく澄んだ印象の肌へ導きます。</p>
+        </div>
+      </div>
+
+      <div class="bp-turnover-box">
+        <h3>角質ケアと肌リズム（ターンオーバー）の考え方</h3>
+        <p class="bp-turnover-desc">
+          健康な肌のターンオーバー周期は約28日とされていますが、乾燥や年齢を重ねた肌では古い角質が剥がれにくくなり周期が長引きがちです。V-SANGブルーピールは、集中的な角質ケアによって短期リズムでのコンディショニングを目指します。
+        </p>
+        <div class="bp-cycle-compare">
+          <div class="bp-cycle-circle">
+            <span class="label">一般的な健康肌の周期</span>
+            <span class="days">約28日</span>
+          </div>
+          <div class="bp-cycle-arrow">&rarr;</div>
+          <div class="bp-cycle-circle is-blue">
+            <span class="label">集中的な角質ケア設計</span>
+            <span class="days">約3日〜</span>
+          </div>
+        </div>
+        <p class="bp-cycle-note">
+          施術後、<strong>約3〜5日</strong>を目安に一次的な角質の脱落（自然な生まれ変わり）が進み、<strong>約2〜3週間</strong>かけてキメの整ったすこやかなコンディションへ落ち着いていきます。<br>
+          <small>※肌状態や個人差により経過には違いがあります。</small>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. サロン施術プロトコル（全10工程） -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">02 / TREATMENT PROTOCOL</span>
+        <h2 class="bp-sec-title">ブルーピール 施術工程（全10ステップ）</h2>
+        <p class="bp-sec-lead">
+          カウンセリングで肌状態を見極めたうえで行う、サロン専用の10段階プロトコルです。
+        </p>
+      </div>
+
+      <div class="bp-protocol-grid">
+        <div class="bp-step-item">
+          <span class="bp-step-num">01</span>
+          <span class="bp-step-text">クレンザーでメイクや表面の汚れを丁寧に落とす</span>
+        </div>
+        <div class="bp-step-item is-highlight">
+          <span class="bp-step-num">06</span>
+          <span class="bp-step-text">混合したブルーピールを肌状態に合わせて入れ込む</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">02</span>
+          <span class="bp-step-text">V-SANG トナーで肌表面のキメ・pHを整える</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">07</span>
+          <span class="bp-step-text">V-SANG ジェルをたっぷりと塗布する</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">03</span>
+          <span class="bp-step-text">毛穴の詰まり（角栓・皮脂汚れ）をケアする</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">08</span>
+          <span class="bp-step-text">V-SANG パックで水分補給・鎮静ケア（O2ドーム併用可）</span>
+        </div>
+        <div class="bp-step-item is-highlight">
+          <span class="bp-step-num">04</span>
+          <span class="bp-step-text">ブルーピール パウダーとアクティベーターを混合する</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">09</span>
+          <span class="bp-step-text">フェイシャルスポンジ等でやさしく拭き取る</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">05</span>
+          <span class="bp-step-text">スキンブースターを塗布して受け入れ環境を整える</span>
+        </div>
+        <div class="bp-step-item">
+          <span class="bp-step-num">10</span>
+          <span class="bp-step-text">V-SANG クリームをたっぷり塗布して保護仕上げ</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 施術後にみられる肌の変化 -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">03 / POST-TREATMENT TIMELINE</span>
+        <h2 class="bp-sec-title">施術後にみられる肌変化の目安</h2>
+        <p class="bp-sec-lead">
+          微細な天然針によるアプローチに伴い、施術直後から数週間にわたって段階的な変化が現れます。施術期間中は十分な保湿と紫外線対策を行ってください。
+        </p>
+      </div>
+
+      <div class="bp-timeline-grid">
+        <div class="bp-time-card">
+          <span class="bp-time-badge">1〜2日目</span>
+          <ul>
+            <li>赤み・ほてり感</li>
+            <li>毛穴の開き</li>
+            <li>一時的な皮脂分泌の増加</li>
+            <li>触れた際のチクチク感</li>
+          </ul>
+        </div>
+        <div class="bp-time-card">
+          <span class="bp-time-badge">2〜4日目</span>
+          <ul>
+            <li>肌表面の乾燥感</li>
+            <li>一時的なむくみ感（反応が敏感な方）</li>
+          </ul>
+        </div>
+        <div class="bp-time-card">
+          <span class="bp-time-badge">2〜5日目</span>
+          <ul>
+            <li>ムズムズとしたかゆみ感</li>
+            <li>口元・あご周辺から古い角質が浮き始める</li>
+          </ul>
+        </div>
+        <div class="bp-time-card">
+          <span class="bp-time-badge">7〜21日目</span>
+          <ul>
+            <li>キメが整い明るい肌印象へ</li>
+            <li>なめらかでハリのあるコンディションへ回復</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bp-hourly-list">
+        <div class="bp-hourly-item">
+          <strong>施術直後：チクチクとした体感</strong>
+          <span>肌に入った微細な天然マイクロニードルに触れたときに感じる特有の感覚です。</span>
+        </div>
+        <div class="bp-hourly-item">
+          <strong>約1時間後：赤み・ほてり</strong>
+          <span>肌への微細な刺激に伴う一時的な血行促進による反応です。</span>
+        </div>
+        <div class="bp-hourly-item">
+          <strong>約4時間後：毛穴の開き・皮脂の変化</strong>
+          <span>熱感を逃がすために毛穴が開くことによる一時的な付随反応です。</span>
+        </div>
+        <div class="bp-hourly-item">
+          <strong>約6時間後：軽いむくみ感（まれに出現）</strong>
+          <span>刺激に対して敏感に反応した場合に一時的にみられることがあります。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 第1剤・第2剤の成分構成 -->
+  <section class="bp-section">
+    <div class="bp-container">
+      <div class="bp-sec-head">
+        <span class="bp-sec-num">04 / FORMULA &amp; INGREDIENTS</span>
+        <h2 class="bp-sec-title">2剤それぞれの処方設計とこだわり</h2>
+      </div>
+
+      <!-- 第1剤：ブルーピール パウダー -->
+      <div class="bp-agent-header">
+        <h3>第1剤：V-SANG BETA-G ブルーピール パウダー（NET. 1g）</h3>
+        <span>天然マイクロニードル × 焼成カラミン × 青色植物成分</span>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 01 / 02</span>
+          <h4>特許精製技術の加水分解カイメン（スピキュール）｜不純物99%除去</h4>
+        </div>
+        <div class="bp-point-body">
+          特殊な精製技術によって不純物や異物を99%除去し、完全滅菌処理を施した天然マイクロニードル（加水分解カイメン）を採用。一般的な製品と比較して3倍以上の高濃度設計でありながら、長さ200〜250μm・太さ5〜10μmの均一な直線状単軸構造（99%）に整えることで、肌への負担やリスクを抑えつつ角質層へ効率よくアプローチします。24〜36時間かけて心地よい刺激を持続させ、美容成分の角質層までの浸透をサポートします。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 03</span>
+          <h4>高温焼成カラミン配合（保護・収れん・クールダウン）</h4>
+        </div>
+        <div class="bp-point-body">
+          原料を高温で一度焼成する精製工程を経た高純度カラミンを配合。酸化亜鉛の保護膜が外部刺激から肌を守りながら、余分な皮脂を吸着してさらっと整え、塗布後の自然な冷却感で敏感になりやすい肌を穏やかに落ち着かせます。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">POINT 04</span>
+          <h4>自然由来の青色植物エネルギー「BLUE PLANT ENERGY」</h4>
+        </div>
+        <div class="bp-point-body">
+          3種の青色・天然植物由来成分が、乾燥や環境ストレスを受けた肌にうるおい保護膜をつくり、キメの整った明るい印象を支えます。
+          <div class="bp-sub-grid3">
+            <div class="bp-mini-box">
+              <h5>バタフライピー花エキス</h5>
+              <p>青色アントシアニン色素「テルナチン」を含有。高い安定性と抗酸化サポート力で、外的ストレスから肌を守ります。</p>
+            </div>
+            <div class="bp-mini-box">
+              <h5>フィコシアニン（スピルリナ由来）</h5>
+              <p>アミノ酸やβ-カロテンを豊富に含む藍藻由来成分。肌のpHバランスを整え、ハリ・ツヤのある健やかな状態を支えます。</p>
+            </div>
+            <div class="bp-mini-box">
+              <h5>クチナシ果実エキス</h5>
+              <p>クロシンを含有する伝統植物由来成分。敏感になりがちな肌を心地よく整え、自然で生き生きとした肌印象へ導きます。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第2剤：ブルーピール アクティベーター -->
+      <div class="bp-agent-header" style="margin-top:48px;">
+        <h3>第2剤：V-SANG BETA-G ブルーピール アクティベーター（6ml）</h3>
+        <span>機能性美容成分 × 発酵ろ液 × ビタミン11種 × アミノ酸22種</span>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">ACT POINT 01</span>
+          <h4>ナイアシンアミド・アデノシン・グルタチオン配合</h4>
+        </div>
+        <div class="bp-point-body">
+          乾燥によるくすみやハリ不足に多角的にアプローチする3成分を配合。<strong>ナイアシンアミド</strong>がキメを整えて明るい印象を支え、<strong>アデノシン</strong>が年齢サインの気になる肌にハリを与え、アミノ酸由来化合物の<strong>グルタチオン</strong>が乾燥ダメージから肌を守り透明感ケアをサポートします。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">ACT POINT 02</span>
+          <h4>3種の発酵ろ液 ＋ 霊芝エキス ＋ β-グルカン</h4>
+        </div>
+        <div class="bp-point-body">
+          肌との親和性に優れた<strong>乳酸菌発酵ろ液（ラクトバチルス）・酵母発酵ろ液・ガラクトミセス発酵ろ液</strong>の3種に加え、貴重な植物原料である<strong>霊芝（レイシ）エキス</strong>と高保湿高分子<strong>β-グルカン</strong>を配合。角質層の水分と油分を保持し、ゆらぎにくいバリア環境を整えます。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">ACT POINT 03</span>
+          <h4>植物由来複合成分 DEFENSIL®-PLUS ＆ ローズマリー・ヒマワリ種子油</h4>
+        </div>
+        <div class="bp-point-body">
+          クロフサスグリ種子油・ヒマワリ種子油不けん化物・フウセンカズラ花/葉/つるエキスからなる「DEFENSIL®-PLUS」と、ビタミンEを含むヒマワリ種子油・ローズマリー葉エキスを配合。毛穴を塞がずにうるおいを閉じ込め、敏感に傾いた肌を穏やかに保護します。
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">ACT POINT 04</span>
+          <h4>11種類のビタミン複合体</h4>
+        </div>
+        <div class="bp-point-body">
+          肌のコンディションを多方面から支える11種のビタミンをバランスよく配合しています。
+          <div class="bp-comp-grid">
+            <div class="bp-comp-item"><strong>ナイアシンアミド (B3)</strong>肌トーンと皮脂バランス調整</div>
+            <div class="bp-comp-item"><strong>葉酸 (B9)</strong>すこやかな肌サイクルと活力ケア</div>
+            <div class="bp-comp-item"><strong>パンテノール (B5誘導体)</strong>保湿・鎮静・バリアサポート</div>
+            <div class="bp-comp-item"><strong>リボフラビン (B2)</strong>肌コンディションと皮脂の維持</div>
+            <div class="bp-comp-item"><strong>メナジオン (K)</strong>均一で明るい肌印象のサポート</div>
+            <div class="bp-comp-item"><strong>アスコルビン酸 (C)</strong>ハリ・弾力と透明感ケア</div>
+            <div class="bp-comp-item"><strong>ビオチン (B7)</strong>乾燥を和らげる保湿サポート</div>
+            <div class="bp-comp-item"><strong>シアノコバラミン (B12)</strong>肌に生気を与え水分保持</div>
+            <div class="bp-comp-item"><strong>ピリドキシン (B6)</strong>皮脂ケアと肌荒れ予防</div>
+            <div class="bp-comp-item"><strong>チアミンHCl (B1)</strong>疲れた印象の肌へ活力補給</div>
+            <div class="bp-comp-item"><strong>バイオフラボノイド (P)</strong>弾力維持とビタミンCの働き補助</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bp-point-card">
+        <div class="bp-point-head">
+          <span class="bp-point-tag">ACT POINT 05</span>
+          <h4>22種類のアミノ酸コンプレックス</h4>
+        </div>
+        <div class="bp-point-body">
+          角質層の天然保湿因子（NMF）にも関わる22種のアミノ酸を配合し、うるおい保持と保護膜形成をサポートします。
+          <div class="bp-comp-grid">
+            <div class="bp-comp-item"><strong>アルギニン</strong>pHバランス・保護膜形成</div>
+            <div class="bp-comp-item"><strong>アスパラギン酸</strong>ハリ・弾力サポート</div>
+            <div class="bp-comp-item"><strong>グリシン</strong>弾力向上・保湿</div>
+            <div class="bp-comp-item"><strong>アラニン</strong>鎮静・保湿の維持</div>
+            <div class="bp-comp-item"><strong>セリン</strong>保護膜強化・水分補給</div>
+            <div class="bp-comp-item"><strong>バリン</strong>コンディション回復・保湿</div>
+            <div class="bp-comp-item"><strong>プロリン</strong>ハリ維持・乾燥小じわケア</div>
+            <div class="bp-comp-item"><strong>イソロイシン</strong>キメ調整・栄養補給</div>
+            <div class="bp-comp-item"><strong>トレオニン</strong>バリア保護・水分保持</div>
+            <div class="bp-comp-item"><strong>フェニルアラニン</strong>澄んだ肌トーンの維持</div>
+            <div class="bp-comp-item"><strong>ヒスチジン</strong>肌保護・穏やかなケア</div>
+            <div class="bp-comp-item"><strong>グルタミン</strong>コンディショニング・バリア</div>
+            <div class="bp-comp-item"><strong>ロイシン</strong>ダメージケア・栄養補給</div>
+            <div class="bp-comp-item"><strong>リシンHCl</strong>ハリ維持・肌保護</div>
+            <div class="bp-comp-item"><strong>メチオニン</strong>健やかな肌環境の保護</div>
+            <div class="bp-comp-item"><strong>トリプトファン</strong>コンディショニング・水分補給</div>
+            <div class="bp-comp-item"><strong>チロシン</strong>キメ調整・肌保護</div>
+            <div class="bp-comp-item"><strong>アスパラギン</strong>保湿・バリア強化</div>
+            <div class="bp-comp-item"><strong>グルタミン酸</strong>水分バランスの調整</div>
+            <div class="bp-comp-item"><strong>システイン</strong>透明感・コンディション維持</div>
+            <div class="bp-comp-item"><strong>タウリン</strong>活力補給・穏やかなケア</div>
+            <div class="bp-comp-item"><strong>カルニチン</strong>いきいきとした肌印象へ</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="bp-legal-note">
+        ※本ページに記載されている成分特性および施術工程は、韓国メーカー原資料（V-SANG BETA-G BLUE PEEL SOLUTION）の解説に基づく化粧品・サロンケアとしての情報です。日本国内における医薬品医療機器等法上の効能・効果を保証するものではなく、医療行為ではありません。
+      </p>
+    </div>
+  </section>
+
+  <!-- 下部CTA -->
+  <section class="bp-cta-section">
+    <div class="bp-container">
+      <span class="bp-sec-num">SALON EXPERIENCE &amp; PARTNER</span>
+      <h2 class="bp-sec-title">ブルーピールの体験・サロン導入について</h2>
+      <p class="bp-sec-lead">
+        施術をご希望のお客様は全国の正規取扱サロンよりご予約いただけます。<br>
+        サロンへの新規導入をご検討のオーナー様には、皮膚理論から施術手技まで学べる対面講習をご案内しております。
+      </p>
+      <div class="bp-cta-buttons">
+        <a href="../salons.html?mode=purpose" class="bp-btn-primary">ブルーピール取扱サロンを探す &rsaquo;</a>
+        <a href="../for-salons.html" class="bp-btn-outline">サロン導入・講習案内を見る &rsaquo;</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<a href="../salon-menu.html" class="floating-back-shop">施術メニュー一覧へ戻る</a>
+
+<script src="../js/products.js"></script>
+</body>
+</html>
