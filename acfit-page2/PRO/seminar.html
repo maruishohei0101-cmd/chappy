@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>導入セミナーお申し込み｜美容事業者様へ | ACFIT JAPAN</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .pro-form-wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px 80px;
+      box-sizing: border-box;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+    .pro-form-head {
+      margin-bottom: 32px;
+      padding-left: 16px;
+      border-left: 2px solid #1a1a1a;
+    }
+    .pro-form-head span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: #666666;
+      margin-bottom: 4px;
+    }
+    .pro-form-head h1 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+    .pro-iframe-container {
+      width: 100%;
+      background: #ffffff;
+    }
+    .pro-iframe-container iframe {
+      display: block;
+      width: 100%;
+      min-height: 1400px;
+      border: 0;
+    }
+    @media (max-width: 767px) {
+      .pro-form-wrapper {
+        padding: 10px 12px 60px;
+      }
+      .pro-form-head h1 {
+        font-size: 20px;
+      }
+      .pro-iframe-container iframe {
+        min-height: 1650px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="pro-form-wrapper">
+    <div class="pro-form-head">
+      <span>FOR PROFESSIONALS</span>
+      <h1>導入セミナーお申し込み</h1>
+    </div>
+
+    <div class="pro-iframe-container">
+      <iframe
+        id="acfit-sgfm-iframe"
+        src="https://sgfm.jp/f/acfitbeanswer2"
+        width="100%"
+        height="1400"
+        frameborder="0"
+        style="border:0"
+        title="ACFIT 導入セミナーお申し込みフォーム">
+      </iframe>
+    </div>
+  </main>
+
+  <script src="../js/products.js"></script>
+  <script>
+    window.addEventListener("message", (event) => {
+      if (!event.origin.includes("sgfm.jp")) return;
+      const iframe = document.getElementById("acfit-sgfm-iframe");
+      if (!iframe || !event.data) return;
+      const height = typeof event.data === "object" ? event.data.height : Number(event.data);
+      if (height && height > 300) {
+        iframe.style.height = height + "px";
+        iframe.style.minHeight = height + "px";
+      }
+    });
+  </script>
+</body>
+</html>

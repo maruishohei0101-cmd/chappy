@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品購入（会員登録済みの方）｜美容事業者様専用オンラインストア | ACFIT JAPAN</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .pro-form-wrapper {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0px 20px 80px;
+      box-sizing: border-box;
+      color: #1a1a1a;
+      background: #ffffff;
+    }
+    .pro-form-head {
+      margin-bottom: 32px;
+      padding-left: 16px;
+      border-left: 2px solid #1a1a1a;
+    }
+    .pro-form-head span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: #666666;
+      margin-bottom: 4px;
+    }
+    .pro-form-head h1 {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+    .pro-iframe-container {
+      width: 100%;
+      background: #ffffff;
+    }
+    .pro-iframe-container iframe {
+      display: block;
+      width: 100%;
+      min-height: 1400px;
+      border: 0;
+    }
+    @media (max-width: 767px) {
+      .pro-form-wrapper {
+        padding: 0px 12px 60px;
+      }
+      .pro-form-head h1 {
+        font-size: 20px;
+      }
+      .pro-iframe-container iframe {
+        min-height: 1650px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="pro-form-wrapper">
+    <div class="purchase-notice-box">
+      <h3 class="purchase-notice-title">ご購入に関するご注意</h3>
+      <div class="purchase-notice-body">
+        <p>当オンラインストアは、美容関連事業者様専用です。一般のお客様は会員登録および商品購入をしていただけません。</p>
+        <p>一般のお客様は、お近くの正規取扱店にてお求めください。</p>
+        <p>また、BLUE PEELは所定の導入講習を修了された方のみご購入いただけます。</p>
+      </div>
+    </div>
+    <div class="pro-form-head">
+      <span>ONLINE STORE / ORDER</span>
+      <h1>商品購入（会員登録済みの方）</h1>
+    </div>
+
+    <div class="pro-iframe-container">
+      <iframe
+        id="acfit-sgfm-iframe"
+        src="https://sgfm.jp/f/nuiinc"
+        width="100%"
+        height="1400"
+        frameborder="0"
+        style="border:0"
+        title="美容事業者様専用 商品購入フォーム">
+      </iframe>
+    </div>
+  </main>
+
+  <script src="../js/products.js"></script>
+  <script>
+    window.addEventListener("message", (event) => {
+      if (!event.origin.includes("sgfm.jp")) return;
+      const iframe = document.getElementById("acfit-sgfm-iframe");
+      if (!iframe || !event.data) return;
+      const height = typeof event.data === "object" ? event.data.height : Number(event.data);
+      if (height && height > 300) {
+        iframe.style.height = height + "px";
+        iframe.style.minHeight = height + "px";
+      }
+    });
+  </script>
+</body>
+</html>
