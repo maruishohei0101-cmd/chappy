@@ -4537,8 +4537,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <li><a href="${basePath}product.html?id=item_06">クリーム</a></li>
             <li><a href="${basePath}product.html?id=item_08">ラクトケアクリーム</a></li>
             <li><a href="${basePath}product.html?id=item_09">マスクパック</a></li>
-            <li><a href="${basePath}product.html?id=item_10">クレイイミュカ</a></li>
-            <li><a href="${basePath}product.html?id=item_11">サンクリーム</a></li>
+            <li><a href="${basePath}product.html?id=item_10">サンクリーム</a></li>
+            <li><a href="${basePath}product.html?id=item_11">クレイイミュカ</a></li>
           </ul>
         </li>
 
@@ -4701,8 +4701,8 @@ document.addEventListener("DOMContentLoaded", () => {
               <li><a href="${basePath}product.html?id=item_06">クリーム</a></li>
               <li><a href="${basePath}product.html?id=item_08">ラクトケアクリーム</a></li>
               <li><a href="${basePath}product.html?id=item_09">マスクパック</a></li>
-              <li><a href="${basePath}product.html?id=item_10">クレイイミュカ</a></li>
-              <li><a href="${basePath}product.html?id=item_11">サンクリーム</a></li>
+              <li><a href="${basePath}product.html?id=item_10">サンクリーム</a></li>
+              <li><a href="${basePath}product.html?id=item_11">クレイイミュカ</a></li>
             </ul>
           </div>
 
