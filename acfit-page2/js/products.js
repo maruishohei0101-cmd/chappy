@@ -3,7 +3,7 @@ const PRODUCTS_DATA = {
     id: "item_01",
     category: "CLEANSING & WASH",
     tag: "PICK UP",
-    name: "ACFIT VSANG Beta-g Secure Cleansing 200ml（アクフィット クレンジング）",
+    name: "V-SANG Beta-g Secure Cleansing（アクフィット クレンジング）",
     catchcopy: "洗う瞬間から、肌のうるおいを守る鎮静クレンジング",
     prices: {
       general: 11000,
@@ -399,7 +399,7 @@ const PRODUCTS_DATA = {
     id: "item_02",
     category: "BASIC SKINCARE",
     tag: "NEW",
-    name: "ACFIT VSANG Beta-G Secure Toner 200ml（アクフィット トナー）",
+    name: "V-SANG Beta-G Secure Toner（アクフィット トナー）",
     catchcopy: "洗顔後の肌を、うるおいとキメから整えるファーストケアの化粧品",
     prices: {
       general: 11000,
@@ -824,7 +824,7 @@ const PRODUCTS_DATA = {
     id: "item_03",
     category: "BASIC SKINCARE",
     tag: "BEST SELLER",
-    name: "ACFIT VSANG Beta-G Infusing Skin Booster 100ml（アクフィット スキンブースター）",
+    name: "V-SANG Beta-G Infusing Skin Booster（アクフィット スキンブースター）",
     catchcopy: "インナードライを和らげ、うるおいとハリを満たす集中保湿美容液",
     prices: {
       general: 9900,
@@ -1262,7 +1262,7 @@ const PRODUCTS_DATA = {
     id: "item_04",
     category: "SPECIAL CARE",
     tag: "",
-    name: "ACFIT VSANG Beta-G Lactocare Ampoule（アクフィット ラクトケアアンプル）",
+    name: "V-SANG Beta-G Lacto care Ampoule（アクフィット ラクトケアアンプル）",
     catchcopy: "肌表面の環境まで見つめる、発酵コンディショニング美容液",
     prices: {
       general: 15400,
@@ -1712,7 +1712,7 @@ const PRODUCTS_DATA = {
     id: "item_05",
     category: "SPECIAL CARE",
     tag: "",
-    name: "ACFIT VSANG Beta-G Azulene Focus Oil（アクフィット アズレンオイル）",
+    name: "V-SANG Beta-G Azulene Focus Oil（アクフィット アズレンオイル）",
     catchcopy: "乾燥でこわばる肌を、青のエモリエントケアでしなやかに包む鎮静オイル",
     prices: {
       general: 6600,
@@ -2109,7 +2109,7 @@ const PRODUCTS_DATA = {
     id: "item_06",
     category: "BASIC SKINCARE",
     tag: "",
-    name: "ACFIT VSANG Cream（アクフィット クリーム）",
+    name: "V-SANG Cream（アクフィット クリーム）",
     catchcopy: "軽やかに包み、肌のうるおいとしなやかさを守る水分クリーム",
     // バリエーション（プルダウン用：左から順に並びます）
     variants: [
@@ -2576,7 +2576,7 @@ const PRODUCTS_DATA = {
     id: "item_07",
     category: "BASIC SKINCARE",
     tag: "",
-    name: "ACFIT VSANG Gel 300ml（アクフィット ジェル）",
+    name: "V-SANG Gel（アクフィット ジェル）",
     catchcopy: "外部刺激で敏感になった肌をうるおいで包む、クーリング鎮静ジェル",
     prices: {
       general: 13200,
@@ -3023,7 +3023,7 @@ const PRODUCTS_DATA = {
     id: "item_08",
     category: "BASIC SKINCARE",
     tag: "",
-    name: "ACFIT V-SANG Beta-g Lacto Care Cream（アクフィット ラクトケアクリーム）",
+    name: "V-SANG Beta-g Lacto Care Cream（アクフィット ラクトケアクリーム）",
     catchcopy: "発酵由来成分とうるおいで、乾燥肌を健やかに整える高保湿クリーム",
     prices: {
       general: 19800,
@@ -3459,7 +3459,7 @@ const PRODUCTS_DATA = {
     id: "item_09",
     category: "SPECIAL CARE",
     tag: "",
-    name: "ACFIT VSANG Pack（アクフィット マスクパック）",
+    name: "V-SANG Pack（アクフィット マスクパック）",
     catchcopy: "密着する美容液で、キメまで整える集中保湿×鎮静トリートメントパック",
     prices: {
       general: 11000,
@@ -3494,7 +3494,7 @@ const PRODUCTS_DATA = {
     id: "item_10",
     category: "BASIC SKINCARE",
     tag: "",
-    name: "ACFIT VSANG Beta-G Lacto Sun Cream（アクフィット サンクリーム）",
+    name: "V-SANG Beta-G Lacto Sun Cream（アクフィット サンクリーム）",
     catchcopy: "紫外線から守り、うるおいと美しい肌印象を保つ日焼け止め",
     prices: {
       general: 8800,
@@ -3932,10 +3932,10 @@ const PRODUCTS_DATA = {
     id: "item_11",
     category: "CLEANSING & WASH",
     tag: "PICK UP",
-    name: "ACFIT VSANG Clay Beta-g Immuca（クレイ イミュカ）",
+    name: "V-SANG Clay Beta-g Immuca（クレイ イミュカ）",
     catchcopy: "皮脂を吸着し、うるおいを守る。弱酸性クレイトリートメント",
     prices: {
-      general: 12000,
+      general: 16000,
       agency: 8400,
       vip_agency: 6000
     },
@@ -4431,8 +4431,17 @@ function updateCartBadge() {
 
 // 共通ヘッダー・ハンバーガーメニュー・カートドロワー・フッターの初期化
 document.addEventListener("DOMContentLoaded", () => {
-  // /low/ フォルダ内のページを開いている場合は自動で "../" を付与
-const basePath = (window.location.pathname.includes("/low/") || window.location.pathname.includes("/salons/")) ? "../" : "";
+  // /low/ /salons/ /PRO/ フォルダ内のページを開いている場合は自動で "../" を付与
+  const basePath = /\/(low|salons|PRO)\//i.test(window.location.pathname) ? "../" : "";
+  // ===== 全ページにファビコンを自動設定 =====
+  const favicon = document.querySelector('link[rel="icon"]') || document.createElement("link");
+  favicon.rel = "icon";
+  favicon.href = `${basePath}images/logo2.jpg`;
+  document.head.appendChild(favicon);
+  const appleIcon = document.querySelector('link[rel="apple-touch-icon"]') || document.createElement("link");
+  appleIcon.rel = "apple-touch-icon";
+  appleIcon.href = `${basePath}images/logo2.jpg`;
+  document.head.appendChild(appleIcon);
 
   // ハンバーガーメニュー内の商品リスト自動生成（右側にサムネイル画像）
   const productMenuItemsHTML = Object.values(PRODUCTS_DATA).map(p => `
@@ -4449,97 +4458,196 @@ const basePath = (window.location.pathname.includes("/low/") || window.location.
         <button class="hamburger-btn" id="hamburger-btn" aria-label="メニューを開く">
           <span></span><span></span><span></span>
         </button>
-        <a href="${basePath}index.html" class="brand-logo">ACFIT JAPAN</a>
-        <button class="cart-btn cart-icon-btn" id="cart-open-btn" aria-label="ショッピングカートを開く">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2.5 4h2.5l2.2 10.2h10.8l2-7.2H5.8"/>
-            <path d="M7.2 14.2a2.2 2.2 0 0 0 0 4.4h11"/>
-            <circle cx="8.5" cy="20.6" r="1.4"/>
-            <circle cx="17.5" cy="20.6" r="1.4"/>
-          </svg>
-          <span class="cart-count cart-badge">0</span>
-        </button>
+        <a href="${basePath}index.html" class="brand-logo"><img src="${basePath}images/logo2.jpg" alt="ACFIT JAPAN"></a>
+        <div class="header-right-actions">
+          <a href="${basePath}PRO/order.html" class="header-pro-btn" aria-label="美容事業者様専用オンラインストア">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span class="pro-label-pc">事業者様専用ストア</span>
+            <span class="pro-label-sp">事業者様専用ストア</span>
+          </a>
+          <button class="cart-btn cart-icon-btn" id="cart-open-btn" aria-label="ショッピングカートを開く">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2.5 4h2.5l2.2 10.2h10.8l2-7.2H5.8"/>
+              <path d="M7.2 14.2a2.2 2.2 0 0 0 0 4.4h11"/>
+              <circle cx="8.5" cy="20.6" r="1.4"/>
+              <circle cx="17.5" cy="20.6" r="1.4"/>
+            </svg>
+            <span class="cart-count cart-badge">0</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <!-- ハンバーガーメニュー（ドロワー） -->
+     <!-- ハンバーガーメニュー（ドロワー） -->
     <div class="menu-overlay" id="menu-overlay"></div>
-    <nav class="drawer-menu" id="drawer-menu">
+    <nav class="drawer-menu acfit-luxury-drawer" id="drawer-menu">
       <div class="drawer-header">
-        <span>MENU</span>
-        <button class="close-btn" id="menu-close-btn">&times;</button>
+        <a href="${basePath}index.html" class="drawer-brand-logo">
+          <strong>ACFIT</strong>
+          <span>J A P A N</span>
+        </a>
+        <button class="close-btn" id="menu-close-btn" aria-label="メニューを閉じる">&times;</button>
       </div>
+
       <ul class="drawer-nav">
-        <li><a href="${basePath}index.html">TOP / ブランドについて</a></li>
-
-        <!-- 1. ホームケア｜オンラインストア -->
-        <li class="drawer-accordion">
-          <button type="button" class="drawer-acc-trigger" aria-expanded="false">
-            <span>ホームケア｜オンラインストア</span>
-            <span class="acc-icon">+</span>
-          </button>
-          <ul class="drawer-sub-list">
-            <li>
-              <a href="${basePath}products.html" class="drawer-all-link">
-                <span>すべて見る</span>
-                <span class="arrow-r">&rsaquo;</span>
-              </a>
-            </li>
-            ${productMenuItemsHTML}
-          </ul>
-        </li>
-
-        <!-- 2. 正規取扱サロンを探す -->
-        <li class="drawer-accordion">
-          <button type="button" class="drawer-acc-trigger" aria-expanded="false">
-            <span>正規取扱サロンを探す</span>
-            <span class="acc-icon">+</span>
-          </button>
-          <ul class="drawer-sub-list">
-            <li><a href="${basePath}salons.html?mode=area" class="drawer-sub-text-link">エリア/目的で絞る <span>&rsaquo;</span></a></li>
-          </ul>
-        </li>
-
-        <!-- 3. サロンケア｜施術メニュー -->
-        <li class="drawer-accordion">
-          <button type="button" class="drawer-acc-trigger" aria-expanded="false">
-            <span>サロンケア｜施術メニュー</span>
-            <span class="acc-icon">+</span>
-          </button>
-          <ul class="drawer-sub-list">
-            <li><a href="${basePath}salon-menu.html" class="drawer-sub-text-link"><span>すべて見る</span><span>&rsaquo;</span></a></li>           
-            <li><a href="${basePath}salons/bluepeel.html" class="drawer-sub-text-link">ブルーピール<span>&rsaquo;</span></a></li>
-            <li><a href="${basePath}salons/freeze-dried.html" class="drawer-sub-text-link">フリーズドライアンプル<span>&rsaquo;</span></a></li>
-            <li><a href="${basePath}salons/secure.html" class="drawer-sub-text-link">セキュアアンプル<span>&rsaquo;</span></a></li>
-          </ul>
-        </li>
-
-        <!-- 4. お知らせ -->
-        <li><a href="${basePath}news.html">お知らせ</a></li>
-
-        <!-- 5. サロンへの導入をご検討の方へ -->
-        <li><a href="${basePath}for-salons.html">サロンへの導入をご検討の方へ</a></li>
-
-        <!-- 7. 導入済みサロン様のご注文（鍵付き注文フォームへ直リンク） -->
-        <li>
-          <a href="${basePath}contact-form.html"　class="drawer-member-order">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:6px;">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-            </svg>
-            導入済みサロン様のご注文
+        <!-- TOP -->
+        <li class="drawer-item">
+          <a href="${basePath}index.html" class="drawer-main-link">
+            <span class="en">TOP</span>
+            <span class="ja">トップページ</span>
           </a>
         </li>
 
-        <!-- 8. よくあるご質問・お問い合わせ -->
-        <li><a href="${basePath}support.html">よくあるご質問・お問い合わせ</a></li>
+        <!-- ABOUT ACFIT -->
+        <li class="drawer-item drawer-accordion">
+          <button type="button" class="drawer-acc-trigger" aria-expanded="false">
+            <span class="drawer-title-stack">
+              <span class="en">ABOUT ACFIT</span>
+              <span class="ja">ブランドについて</span>
+            </span>
+            <span class="acc-icon">+</span>
+          </button>
+          <ul class="drawer-sub-list">
+            <li><a href="${basePath}acfit.html">ACFITとは</a></li>
+            <li><a href="${basePath}about.html">ACFIT JAPANからのメッセージ</a></li>
+          </ul>
+        </li>
+
+        <!-- HOME CARE -->
+        <li class="drawer-item drawer-accordion">
+          <button type="button" class="drawer-acc-trigger" aria-expanded="false">
+            <span class="drawer-title-stack">
+              <span class="en">HOME CARE</span>
+              <span class="ja">ホームケア製品一覧</span>
+            </span>
+            <span class="acc-icon">+</span>
+          </button>
+          <ul class="drawer-sub-list">
+            <li><a href="${basePath}products.html">すべての製品を見る</a></li>
+            <li><a href="${basePath}product.html?id=item_01">クレンジング</a></li>
+            <li><a href="${basePath}product.html?id=item_02">トナー</a></li>
+            <li><a href="${basePath}product.html?id=item_03">スキンブースター</a></li>
+            <li><a href="${basePath}product.html?id=item_04">ラクトケアアンプル</a></li>
+            <li><a href="${basePath}product.html?id=item_05">アズレンオイル</a></li>
+            <li><a href="${basePath}product.html?id=item_07">ジェル</a></li>
+            <li><a href="${basePath}product.html?id=item_06">クリーム</a></li>
+            <li><a href="${basePath}product.html?id=item_08">ラクトケアクリーム</a></li>
+            <li><a href="${basePath}product.html?id=item_09">マスクパック</a></li>
+            <li><a href="${basePath}product.html?id=item_10">クレイイミュカ</a></li>
+            <li><a href="${basePath}product.html?id=item_11">サンクリーム</a></li>
+          </ul>
+        </li>
+
+        <!-- SALON CARE -->
+        <li class="drawer-item drawer-accordion">
+          <button type="button" class="drawer-acc-trigger" aria-expanded="false">
+            <span class="drawer-title-stack">
+              <span class="en">SALON CARE</span>
+              <span class="ja">サロンケア・施術について</span>
+            </span>
+            <span class="acc-icon">+</span>
+          </button>
+          <ul class="drawer-sub-list">
+            <li><a href="${basePath}salon-menu.html">サロンケア一覧</a></li>
+            <li><a href="${basePath}salons/bluepeel.html">ブルーピール</a></li>
+            <li><a href="${basePath}salons/ampoules.html">プロフェッショナルアンプル</a></li>
+          </ul>
+        </li>
+
+        <!-- STORE LOCATOR -->
+        <li class="drawer-item">
+          <a href="${basePath}salons.html" class="drawer-main-link">
+            <span class="en">STORE LOCATOR</span>
+            <span class="ja">正規取扱店を探す</span>
+          </a>
+        </li>
+
+        <!-- FAQ -->
+        <li class="drawer-item">
+          <a href="${basePath}support.html" class="drawer-main-link">
+            <span class="en">FAQ</span>
+            <span class="ja">よくあるご質問</span>
+          </a>
+        </li>
+        <!-- NEWS -->
+        <li class="drawer-item">
+          <a href="${basePath}news.html" class="drawer-main-link">
+            <span class="en">NEWS</span>
+            <span class="ja">お知らせ</span>
+          </a>
+        </li>
+
+        <!-- 区切り太線 -->
+        <li class="drawer-section-divider" aria-hidden="true"></li>
+
+       <!-- FOR PROFESSIONALS -->
+        <li class="drawer-item drawer-pro-block">
+          <div class="drawer-pro-head">
+            <span class="en">FOR PROFESSIONALS</span>
+            <span class="ja">美容事業者様へ</span>
+          </div>
+          <ul class="drawer-sub-list is-always-open">
+            <li><a href="${basePath}for-salons.html">ACFITの導入について</a></li>
+            <li><a href="${basePath}PRO/document-download.html">導入資料ダウンロード</a></li>
+            <li><a href="${basePath}PRO/seminar.html">導入セミナー</a></li>
+            <li><a href="${basePath}PRO/registration-guide.html">正規取扱店登録</a></li>
+          </ul>
+        </li>
+
+        <!-- ONLINE STORE（ネイビーバナーボタン＋下部リンク） -->
+        <li class="drawer-item drawer-store-block">
+          <a href="${basePath}PRO/order.html" class="drawer-store-banner">
+            <span class="store-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 4h2.5l2.2 10.2h10.8l2-7.2H5.8"/>
+                <path d="M7.2 14.2a2.2 2.2 0 0 0 0 4.4h11"/>
+                <circle cx="8.5" cy="20.6" r="1.4"/>
+                <circle cx="17.5" cy="20.6" r="1.4"/>
+              </svg>
+            </span>
+            <span class="store-texts">
+              <strong>ONLINE STORE</strong>
+              <small>美容事業者様専用オンラインストア</small>
+            </span>
+            <span class="store-arrow">&rarr;</span>
+          </a>
+          <ul class="drawer-sub-list is-always-open">
+            <li><a href="${basePath}PRO/register.html">無料会員登録</a></li>
+            <li><a href="${basePath}PRO/order.html">商品購入（会員登録済みの方）</a></li>
+          </ul>
+        </li>
+
+        <!-- 区切り太線 -->
+        <li class="drawer-section-divider" aria-hidden="true"></li>
+
+        <!-- CONTACT -->
+        <li class="drawer-item">
+          <a href="${basePath}support.html" class="drawer-contact-link">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <span class="drawer-title-stack">
+              <span class="en">CONTACT</span>
+              <span class="ja">お問い合わせ</span>
+            </span>
+            <span class="contact-arrow">&rarr;</span>
+          </a>
+        </li>
       </ul>
-      <!-- ハンバーガーメニュー最下部：Instagram / LINE 登録導線 -->
+
+      <!-- 最下部：公式SNS -->
       <div class="drawer-sns-footer">
         <p class="drawer-sns-label">OFFICIAL SNS</p>
         <div class="drawer-sns-buttons">
           <a href="https://www.instagram.com/acfit_jp_official?dmpr=MWlzN2o4bDZiZHllMw==" target="_blank" rel="noopener" class="drawer-sns-link" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
@@ -4547,7 +4655,7 @@ const basePath = (window.location.pathname.includes("/low/") || window.location.
             <span>Instagram</span>
           </a>
           <a href="https://line.me/R/ti/p/@acfit_jp" target="_blank" rel="noopener" class="drawer-sns-link" aria-label="LINE">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
               <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
             </svg>
             <span>LINE</span>
@@ -4583,14 +4691,18 @@ const basePath = (window.location.pathname.includes("/low/") || window.location.
               <span class="f-icon-down">&#8964;</span>
             </button>
             <ul class="footer-acc-panel">
-              <li><a href="${basePath}products.html">すべての商品を見る</a></li>
+              <li><a href="${basePath}products.html">すべての製品を見る</a></li>
               <li><a href="${basePath}product.html?id=item_01">クレンジング</a></li>
-              <li><a href="${basePath}product.html?id=item_02">トナー（化粧水）</a></li>
+              <li><a href="${basePath}product.html?id=item_02">トナー</a></li>
               <li><a href="${basePath}product.html?id=item_03">スキンブースター</a></li>
               <li><a href="${basePath}product.html?id=item_04">ラクトケアアンプル</a></li>
               <li><a href="${basePath}product.html?id=item_05">アズレンオイル</a></li>
-              <li><a href="${basePath}product.html?id=item_06">クリーム</a></li>
               <li><a href="${basePath}product.html?id=item_07">ジェル</a></li>
+              <li><a href="${basePath}product.html?id=item_06">クリーム</a></li>
+              <li><a href="${basePath}product.html?id=item_08">ラクトケアクリーム</a></li>
+              <li><a href="${basePath}product.html?id=item_09">マスクパック</a></li>
+              <li><a href="${basePath}product.html?id=item_10">クレイイミュカ</a></li>
+              <li><a href="${basePath}product.html?id=item_11">サンクリーム</a></li>
             </ul>
           </div>
 
@@ -4606,11 +4718,16 @@ const basePath = (window.location.pathname.includes("/low/") || window.location.
             </ul>
           </div>
 
-          <div class="footer-nav-block">
-            <a href="${basePath}salon-menu.html" class="footer-nav-head">
-              <span>サロンケア｜施術メニュー</span>
-              <span class="f-icon-right">&rsaquo;</span>
-            </a>
+          <div class="footer-nav-block footer-acc-item">
+            <button type="button" class="footer-nav-head footer-acc-btn" aria-expanded="false">
+              <span>サロンケア｜施術について</span>
+              <span class="f-icon-down">&#8964;</span>
+            </button>
+            <ul class="footer-acc-panel">
+              <li><a href="${basePath}salon-menu.html">サロンケア一覧</a></li>
+              <li><a href="${basePath}salons/bluepeel.html">ブルーピール</a></li>
+              <li><a href="${basePath}salons/ampoules.html">プロフェッショナルアンプル</a></li>
+            </ul>
           </div>
 
           <div class="footer-nav-block">
@@ -4628,7 +4745,7 @@ const basePath = (window.location.pathname.includes("/low/") || window.location.
           </div>
 
           <div class="footer-nav-block">
-            <a href="https://sgfm.jp/f/acfitbeanswer2" target="_blank" rel="noopener" class="footer-nav-head">
+            <a href="${basePath}PRO/order.html" class="footer-nav-head">
               <span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;margin-right:5px;">
                   <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -4692,7 +4809,7 @@ const basePath = (window.location.pathname.includes("/low/") || window.location.
         <!-- 下段：SNSアイコン横並び ＋ コピーライト -->
         <div class="footer-bottom-area">
           <div class="footer-sns-list">
-             <a href="https://line.me/R/ti/p/@acfit_jp" target="_blank" rel="noopener" aria-label="LINE">
+            <a href="https://line.me/R/ti/p/@acfit_jp" target="_blank" rel="noopener" aria-label="LINE">
               <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
                 <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
               </svg>
@@ -4704,7 +4821,7 @@ const basePath = (window.location.pathname.includes("/low/") || window.location.
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
               </svg>
             </a>
-            <a href=""mailto:acfit@nui-inc.com" aria-label="お問い合わせ">
+            <a href="mailto:acfit@nui-inc.com" aria-label="お問い合わせ">
               <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
